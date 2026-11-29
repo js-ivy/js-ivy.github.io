@@ -37,7 +37,7 @@
         
         <div class="correction-notice">
             <p>
-                <strong>Uwaga – korekta treści Zadania 1:</strong>
+                <strong>Uwaga - korekta treści Zadania 1:</strong>
                 W pliku <code>ValueCheckerInterface.java</code> oraz w dokumentacji
                 JavaDoc Zadania 1 przez pomyłkę pojawiła się nieścisłość dotycząca
                 sposobu przetwarzania liczb nieparzystych. Błąd został już poprawiony.
@@ -3613,15 +3613,15 @@
                                 <tbody>
                                     <tr>
                                         <td><code>DRIVE_UNIT</code></td>
-                                        <td>2 × <code>GEAR</code>, 1 × <code>SPRING</code></td>
+                                        <td>2 x <code>GEAR</code>, 1 x <code>SPRING</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>CONTROL_UNIT</code></td>
-                                        <td>1 × <code>GEAR</code>, 2 × <code>CRYSTAL</code></td>
+                                        <td>1 x <code>GEAR</code>, 2 x <code>CRYSTAL</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>STABILIZER</code></td>
-                                        <td>1 × <code>SPRING</code>, 1 × <code>CRYSTAL</code></td>
+                                        <td>1 x <code>SPRING</code>, 1 x <code>CRYSTAL</code></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -3822,10 +3822,189 @@
             </div>
         </details>
 
+        <details class="task-card plan-task" data-deadline="2026-12-13T23:59:59">
+            <summary class="task-summary">
+                <span class="task-number">08</span>
+                <span class="task-heading">
+                    <strong>Zadanie 8 - Przeglądarka planów Fabryki Cudów</strong>
+                    <span class="task-description">
+                        GUI · Odczyt pliku · Rysowanie · Skalowanie
+                    </span>
+                    <span class="term-time">
+                        Termin I:
+                        <time datetime="2026-12-13T23:59:59">13.12.2026, 23:59</time>
+                        <span class="deadline-separator">·</span>
+                        <span class="task-countdown" aria-live="off">Obliczanie czasu...</span>
+                    </span>
+                </span>
+                <span class="task-arrow" aria-hidden="true">⌄</span>
+            </summary>
+
+            <div class="task-content">
+                <div class="info-box task-story">
+                    <p>
+                        Po rozbudowie linii montażowych Fabryka Cudów organizuje
+                        dzień otwarty. W dawnej hali prób powstanie wystawa, na której
+                        zwiedzający zobaczą gotowe wyroby i pracę monterów. Zespół
+                        przygotowuje kilka wariantów rozmieszczenia gablot i stanowisk.
+                        Każdy zapisuje w pliku tekstowym jako zestaw prostych figur
+                        geometrycznych.
+                    </p>
+                    <p>
+                        Twoim zadaniem jest stworzenie aplikacji okienkowej, w której
+                        organizator wybierze plik z planem, obejrzy układ wystawy
+                        i ukryje wybrane typy figur, by skupić się na części wyposażenia.
+                        Plan ma być czytelny zarówno w małym oknie na laptopie w hali,
+                        jak i po powiększeniu na ekranie w sali odpraw.
+                    </p>
+                </div>
+
+                <section class="task-section">
+                    <h3>Format pliku</h3>
+                    <div class="info-box">
+                        <p>W pliku tekstowym każda figura zajmuje osobny wiersz.</p>
+                        <pre><code>TYP; KOLOR; WYPEŁNIENIE; POZYCJA; ROZMIAR;</code></pre>
+                        <ul class="task-rules">
+                            <li><code>TYP</code> to <code>TRIANGLE</code>, <code>CIRCLE</code>,
+                                <code>RECTANGLE</code> lub <code>SQUARE</code>.</li>
+                            <li><code>KOLOR</code> przyjmuje postać <code>(R, G, B)</code>
+                                z wartościami całkowitymi od 0 do 255 albo <code>#RRGGBB</code>.
+                                Oba zapisy mogą wystąpić w jednym pliku.</li>
+                            <li><code>FILLED</code> oznacza figurę wypełnioną podanym kolorem,
+                                a <code>BORDER</code> oznacza sam obrys w tym kolorze.</li>
+                            <li>Pozycja <code>(X, Y)</code> wskazuje lewy górny róg prostokąta
+                                lub kwadratu, środek koła albo górny wierzchołek trójkąta.
+                                Współrzędne są całkowite i mogą być ujemne.
+                                Oś X biegnie w prawo, a oś Y w dół.</li>
+                            <li>Rozmiar prostokąta to para <code>(W, H)</code>. Dla kwadratu,
+                                koła i trójkąta podana będzie jedna liczba bez nawiasów.
+                                Oznacza ona odpowiednio długość boku kwadratu, promień koła
+                                albo długość boku trójkąta równobocznego. Podstawa trójkąta
+                                jest pozioma i leży poniżej górnego wierzchołka.
+                                Wszystkie wymiary wejściowe są dodatnimi liczbami całkowitymi.</li>
+                        </ul>
+                        <p>Pomiń puste wiersze i ignoruj odstępy wokół pól oraz składowych par
+                            i koloru RGB. Przy błędzie odczytu wyświetl komunikat.</p>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Działanie aplikacji</h3>
+                    <div class="info-box">
+                        <ol class="task-rules">
+                            <li>Dodaj przycisk <strong>Otwórz plik</strong> wywołujący okno wyboru
+                                pliku. Po udanym wczytaniu pokaż nowy plan i zachowaj
+                                poprzednio wczytane plany w bieżącej sesji.</li>
+                            <li>Umożliw wybór dowolnego wczytanego planu bez ponownego otwierania
+                                pliku. Po przełączeniu przywróć filtry wybranego planu,
+                                dopasuj rysunek do płótna i zaktualizuj pasek stanu.</li>
+                            <li>Po udanym wczytaniu pliku pokaż osobne pole wyboru dla każdego
+                                typu figury występującego w tym pliku. Wszystkie te pola są
+                                zaznaczone przy pierwszym wyświetleniu danego planu. Rysuj widoczne
+                                figury w kolejności z pliku.</li>
+                            <li>Współrzędne i wymiary w pliku są podane w bezwzględnych jednostkach
+                                planu. Wyznacz prostokąt obejmujący wszystkie widoczne figury,
+                                wyznaczając granice każdej figury zgodnie z jej punktem odniesienia.
+                                Pamiętaj, żeby figury zajmowały możliwie jak najwięcej przestrzeni
+                                obszaru rysowania przy jednoczesnym zachowaniu proporcji.</li>
+                            <li>Przelicz dopasowanie po wczytaniu pliku, zmianie rozmiaru okna
+                                i zmianie dowolnego filtra. Ukryte figury pomijaj także przy
+                                wyznaczaniu granic planu. Gdy plik jest pusty lub wszystkie
+                                figury są ukryte, pozostaw pusty obszar rysowania.</li>
+                            <li>Dodaj pasek stanu pokazujący nazwę wczytanego pliku oraz liczbę
+                                widocznych figur w stosunku do liczby wszystkich figur w pliku.
+                                Aktualizuj te informacje po wczytaniu pliku i po zmianie filtrów.</li>
+                        </ol>
+                        <p>Rozmieszczenie przycisku otwierania pliku, wyboru planu, filtrów i paska stanu
+                            dobierz samodzielnie. Kontrolki mogą znaleźć się np. nad płótnem
+                            lub obok niego. Przeznacz na nie tyle miejsca, ile potrzebują do
+                            wygodnej obsługi. Płótno (canvas) powinno zajmować większość okna
+                            i przejmować dodatkową przestrzeń po jego powiększeniu.</p>
+                        <p>Zalecane jest ustawienie minimalnego i maksymalnego rozmiaru okna,
+                            np. 480 x 320 i 1600 x 1000 pikseli. (podane zakresy nie są wiążące
+                            i zależą od układu stworzonej aplikacji - ma wyglądać dobrze)</p>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Przykładowe dane i wygląd GUI</h3>
+                    <div class="info-box">
+                        <h4>Plan A - dwa elementy obok siebie</h4>
+                        <pre><code>RECTANGLE; #3B82F6; FILLED; (0, 0); (80, 40);</code></pre>
+                        <pre><code>CIRCLE; (239, 68, 68); BORDER; (120, 20); 20;</code></pre>
+                        <p>Cały plan ma proporcje 140 x 40. Po odznaczeniu prostokątów
+                            zakres planu zmienia się na 40 x 40. Koło powiększa się,
+                            zachowuje kształt i trafia na środek.</p>
+                        <div class="plan-examples">
+                            <figure class="plan-example">
+                                <figcaption>Plan A · oba typy widoczne</figcaption>
+                                <div class="plan-toolbar">
+                                    <span class="plan-open-file">Otwórz plik…</span>
+                                    <span>☑ Koła</span><span>☑ Prostokąty</span></div>
+                                <div class="plan-canvas" role="img" aria-label="Niebieski prostokąt po lewej, czerwony obrys koła po prawej">
+                                    <div class="plan-a"><span></span><span></span></div>
+                                </div>
+                                <div class="plan-status">plan-a.txt · Widoczne figury 2 z 2</div>
+                            </figure>
+                            <figure class="plan-example">
+                                <figcaption>Plan A · prostokąty ukryte</figcaption>
+                                <div class="plan-toolbar">
+                                    <span class="plan-open-file">Otwórz plik…</span>
+                                    <span>☑ Koła</span><span>☐ Prostokąty</span></div>
+                                <div class="plan-canvas" role="img" aria-label="Powiększony czerwony obrys koła na środku">
+                                    <div class="plan-circle"></div>
+                                </div>
+                                <div class="plan-status">plan-a.txt · Widoczne figury 1 z 2</div>
+                            </figure>
+                        </div>
+                        <h4>Plan B - elementy jeden nad drugim</h4>
+                        <pre><code>TRIANGLE; (22, 163, 74); FILLED; (0, -60); 40;</code></pre>
+                        <pre><code>SQUARE; #7C3AED; BORDER; (-20, 0); 40;</code></pre>
+                        <p>Plan ma proporcje 40 x 100. W obszarze dostępnym po odjęciu marginesów
+                            o wymiarach 300 x 150 pikseli zajmie 60 x 150 pikseli.
+                            Po zmianie dostępnego obszaru na 200 x 300 pikseli zajmie
+                            120 x 300 pikseli. W obu przypadkach jest wyśrodkowany,
+                            z trójkątem nad kwadratem.</p>
+                        <p>Po wczytaniu Planu B można wrócić do Planu A, wybierając
+                            <code>plan-a.txt</code> z listy wczytanych plików. Jeśli wcześniej
+                            ukryto prostokąty, po powrocie nadal widać tylko koło.</p>
+                        <div class="plan-examples">
+                            <figure class="plan-example">
+                                <figcaption>Plan B · szeroki obszar rysowania</figcaption>
+                                <div class="plan-toolbar">
+                                    <span class="plan-open-file">Otwórz plik…</span>
+                                    <span class="plan-picker">
+                                        <strong>Wczytane pliki</strong>
+                                        <span>plan-a.txt</span>
+                                        <span aria-current="true">plan-b.txt</span>
+                                    </span>
+                                    <span>☑ Trójkąty</span><span>☑ Kwadraty</span></div>
+                                <div class="plan-canvas" role="img" aria-label="Wyśrodkowany zielony trójkąt nad fioletowym obrysem kwadratu">
+                                    <div class="plan-b"><span></span><span></span></div>
+                                </div>
+                                <div class="plan-status">plan-b.txt · Widoczne figury 2 z 2</div>
+                            </figure>
+                        </div>
+                        <p>Makiety pokazują przykładowy układ interfejsu.</p>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Forma rozwiązania</h3>
+                    <div class="info-box">
+                        <p>Umieść kod w folderze <code>Zadanie8</code> i użyj <code>Java 17</code>.
+                            Interfejs graficzny wykonaj w bibliotece <strong>Swing</strong>.
+                            Przygotuj samodzielnie klasy aplikacji.
+                            Dane do sprawdzenia programu możesz skopiować z przykładów do pliku tekstowego.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
     </section>
 
     <footer>
-        Ostatnia aktualizacja: 23.11.2026.
+        Ostatnia aktualizacja: 29.11.2026.
         Strona wykonana przy wsparciu AI.
     </footer>
 

@@ -1475,3 +1475,139 @@ footer {
     }
 }
 
+
+.plan-task pre {
+    overflow-x: auto;
+}
+
+.plan-examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1rem;
+    max-width: 52rem;
+}
+
+.plan-example {
+    min-width: 0;
+    margin: 0;
+}
+
+.plan-example figcaption {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.plan-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.45rem 0.45rem 0 0;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 0.8rem;
+}
+
+.plan-toolbar .plan-open-file {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid #1e40af;
+    border-radius: 0.3rem;
+    background: #1d4ed8;
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.plan-canvas {
+    display: grid;
+    place-items: center;
+    height: 150px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-top: 0;
+    background: #fff;
+}
+
+.plan-a {
+    display: flex;
+    justify-content: space-between;
+    width: min(100%, 469px);
+    aspect-ratio: 7 / 2;
+}
+
+.plan-a span:first-child {
+    width: calc(100% * 4 / 7);
+    background: #3b82f6;
+}
+
+.plan-circle,
+.plan-a span:last-child {
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    border: 2px solid #ef4444;
+    border-radius: 50%;
+}
+
+.plan-circle {
+    height: 100%;
+    max-width: 100%;
+}
+
+.plan-b {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    aspect-ratio: 2 / 5;
+}
+
+.plan-b span {
+    box-sizing: border-box;
+    height: 40%;
+}
+
+.plan-b span:first-child {
+    height: 34.641%;
+    background: #16a34a;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.plan-b span:last-child {
+    border: 2px solid #7c3aed;
+}
+
+.plan-status {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-top: 0;
+    border-radius: 0 0 0.45rem 0.45rem;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 0.8rem;
+}
+
+.plan-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.plan-picker > strong {
+    color: #0f172a;
+}
+
+.plan-picker span {
+    padding: 0.15rem 0.4rem;
+    border: 1px solid #64748b;
+    border-radius: 0.25rem;
+    background: #fff;
+}
+
+.plan-picker [aria-current="true"] {
+    background: #1e3a8a;
+    color: #fff;
+}
