@@ -1510,21 +1510,27 @@ footer {
     font-size: 0.8rem;
 }
 
+.plan-toolbar,
+.plan-status {
+    overflow-wrap: anywhere;
+}
+
 .plan-toolbar .plan-open-file {
-    flex: 0 0 auto;
+    max-width: 100%;
     padding: 0.4rem 0.7rem;
     border: 1px solid #1e40af;
     border-radius: 0.3rem;
     background: #1d4ed8;
     color: #fff;
     font-weight: 700;
-    white-space: nowrap;
 }
 
 .plan-canvas {
+    --drawing-height: 132px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    height: 150px;
+    min-height: calc(var(--drawing-height) + 18px);
     padding: 8px;
     border: 1px solid #cbd5e1;
     border-top: 0;
@@ -1532,15 +1538,18 @@ footer {
 }
 
 .plan-a {
-    display: flex;
-    justify-content: space-between;
-    width: min(100%, 469px);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr) minmax(0, 2fr);
+    width: min(100%, var(--drawing-height) * 3.5);
     aspect-ratio: 7 / 2;
 }
 
 .plan-a span:first-child {
-    width: calc(100% * 4 / 7);
     background: #3b82f6;
+}
+
+.plan-a span:last-child {
+    grid-column: 3;
 }
 
 .plan-circle,
@@ -1552,30 +1561,23 @@ footer {
 }
 
 .plan-circle {
-    height: 100%;
-    max-width: 100%;
+    width: min(100%, var(--drawing-height));
 }
 
 .plan-b {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
+    display: grid;
+    grid-template-rows: 34.641% 25.359% 40%;
+    width: min(100%, var(--drawing-height) * 0.4);
     aspect-ratio: 2 / 5;
 }
 
-.plan-b span {
-    box-sizing: border-box;
-    height: 40%;
-}
-
 .plan-b span:first-child {
-    height: 34.641%;
     background: #16a34a;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .plan-b span:last-child {
+    grid-row: 3;
     border: 2px solid #7c3aed;
 }
 
@@ -1594,6 +1596,8 @@ footer {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .plan-picker > strong {

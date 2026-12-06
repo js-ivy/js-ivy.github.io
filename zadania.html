@@ -4003,10 +4003,140 @@
             </div>
         </details>
 
+        <details class="task-card" data-deadline="2026-12-20T23:59:59">
+            <summary class="task-summary">
+                <span class="task-number">09</span>
+                <span class="task-heading">
+                    <strong>Zadanie 9 - Próba łączności Fabryki Cudów</strong>
+                    <span class="task-description">
+                        TCP · Protokół tekstowy · Strumienie
+                    </span>
+                    <span class="term-time">
+                        Termin I:
+                        <time datetime="2026-12-20T23:59:59">20.12.2026, 23:59</time>
+                        <span class="deadline-separator">·</span>
+                        <span class="task-countdown" aria-live="off">Obliczanie czasu...</span>
+                        <span class="deadline-separator">·</span>
+                        <span class="task-points">Maks. 2 pkt</span>
+                    </span>
+                </span>
+                <span class="task-arrow" aria-hidden="true">⌄</span>
+            </summary>
+
+            <div class="task-content">
+                <div class="info-box task-story">
+                    <p>
+                        Organizatorzy dnia otwartego wybrali plan wystawy. W dawnej
+                        hali prób stoją już gabloty i stanowiska, przy których
+                        zwiedzający zobaczą pracę monterów. Przed otwarciem technicy
+                        sprawdzają, czy terminale przy stanowiskach mogą porozumieć
+                        się z centralą Fabryki Cudów.
+                    </p>
+                    <p>
+                        Podczas próby centrala wysyła serie poleceń rachunkowych
+                        i sprawdza wyniki odsyłane przez terminal. Przygotuj klasę
+                        <code>TcpClient</code>, która połączy się z centralą
+                        i obsłuży całą sesję próbną.
+                    </p>
+                </div>
+
+                <section class="task-section">
+                    <h3>Protokół sesji</h3>
+                    <div class="info-box">
+                        <ol class="task-rules">
+                            <li>Połącz się przez TCP z hostem i portem przekazanymi
+                                metodzie <code>connect</code>. Poczekaj na pierwszy
+                                wiersz z serwera. Komunikacja używa kodowania UTF-8.</li>
+                            <li>Wiersz rundy zawiera wyrażenie w notacji postfiksowej.
+                                Przecinek rozdziela liczby i operacje. Ignoruj spacje
+                                wokół pól i czytaj je od lewej do prawej.</li>
+                            <li>Każdą liczbę odłóż na stos. Przy operacji zdejmij ze
+                                stosu najpierw prawy argument, potem lewy. Wykonaj
+                                działanie i odłóż wynik na stos. Operacje
+                                <code>ADD</code>, <code>SUBTRACT</code>,
+                                <code>MULTIPLY</code> i <code>DIVIDE</code> oznaczają
+                                odpowiednio dodawanie, odejmowanie, mnożenie
+                                i dzielenie całkowite. Obliczenia wykonuj na typie
+                                <code>int</code>.</li>
+                            <li>Po odczytaniu całego wiersza na stosie musi zostać
+                                dokładnie jedna wartość. To wynik rundy. Brak
+                                argumentów do wykonania operacji lub niewłaściwa
+                                liczba wartości na końcu oznacza błąd danych.</li>
+                            <li>Odeślij sam wynik dziesiętny zakończony znakiem nowej
+                                linii. Opróżnij bufor zapisu i poczekaj na kolejny wiersz.</li>
+                            <li>Po odebraniu wiersza <code>END</code> zakończ sesję
+                                bez wysyłania odpowiedzi i zwróć <code>true</code>.
+                                Zwróć <code>false</code> w razie niepowodzenia,
+                                np. przy błędzie połączenia, niepoprawnych danych,
+                                rozłączeniu przed <code>END</code> lub przekroczeniu
+                                czterech sekund oczekiwania na odczyt. Zamknij
+                                połączenie po zakończeniu sesji, także przy błędzie.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Przykład działania</h3>
+                    <div class="info-box">
+                        <pre><code>Serwer → klient   10, 3, ADD, 10, 3, ADD, MULTIPLY</code></pre>
+                        <pre><code>Klient → serwer   169</code></pre>
+                        <pre><code>Serwer → klient   9, 4, SUBTRACT, 2, DIVIDE</code></pre>
+                        <pre><code>Klient → serwer   2</code></pre>
+                        <pre><code>Serwer → klient   END</code></pre>
+                        <p>W pierwszej rundzie każda operacja <code>ADD</code> odkłada
+                            na stos <code>13</code>. Operacja <code>MULTIPLY</code>
+                            pobiera oba wyniki i daje <code>13 * 13 = 169</code>.
+                            W drugiej rundzie dzielenie całkowite daje
+                            <code>(9 - 4) / 2 = 2</code>. Po komunikacie
+                            <code>END</code> metoda zwraca <code>true</code>.</p>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Forma rozwiązania</h3>
+                    <div class="info-box">
+                        <ul class="task-rules">
+                            <li>
+                                Umieść wszystkie pliki rozwiązania w folderze
+                                <code>Zadanie9</code> i użyj <code>Java 17</code>.
+                            </li>
+                            <li>
+                                Przygotuj publiczną klasę <code>TcpClient</code>
+                                z publicznym konstruktorem bez argumentów,
+                                implementującą <code>TcpClientInterface</code>.
+                            </li>
+                            <li>
+                                Pobierz dostarczony plik
+                                <a href="java/TcpClientInterface.java" class="javadoc-link" download>TcpClientInterface.java</a>.
+                            </li>
+                            <li>
+                                Szczegółowy kontrakt znajduje się w
+                                <a href="docs/TcpClientInterface.html" class="javadoc-link" target="_blank" rel="noopener noreferrer">dokumentacji JavaDoc</a>.
+                            </li>
+                        </ul>
+                        <p class="important-text">
+                            <strong>Ważne:</strong> serwer zostanie uruchomiony
+                            przez system testujący.
+                        </p>
+                    </div>
+                </section>
+
+                <details class="qa-section">
+                    <summary class="qa-summary">
+                        <span>Pytania i odpowiedzi (Q&amp;A)</span>
+                        <span class="qa-arrow" aria-hidden="true">⌄</span>
+                    </summary>
+                    <div class="qa-content">
+                        <p class="qa-empty">Na ten moment nie ma żadnych pytań ani odpowiedzi.</p>
+                    </div>
+                </details>
+            </div>
+        </details>
+
     </section>
 
     <footer>
-        Ostatnia aktualizacja: 30.11.2026.
+        Ostatnia aktualizacja: 06.12.2026.
         Strona wykonana przy wsparciu AI.
     </footer>
 
