@@ -187,10 +187,19 @@ const todayButton = document.getElementById("today-button");
 
 const taskCount = document.getElementById("task-count");
 
-const MIN_MONTH = new Date(2026, 9, 1);
-const MAX_MONTH = new Date(2027, 0, 1);
+const FIRST_SCHEDULE_MONTH = new Date(2026, 9, 1);
+const LAST_SCHEDULE_MONTH = new Date(2027, 0, 1);
 
-let displayedMonth = new Date(2026, 9, 1);
+function getCurrentMonth() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+}
+
+const currentMonth = getCurrentMonth();
+const MIN_MONTH = currentMonth < FIRST_SCHEDULE_MONTH ? currentMonth : FIRST_SCHEDULE_MONTH;
+const MAX_MONTH = currentMonth > LAST_SCHEDULE_MONTH ? currentMonth : LAST_SCHEDULE_MONTH;
+
+let displayedMonth = currentMonth;
 
 function monthKey(date) {
     return date.getFullYear() * 12 + date.getMonth();
@@ -354,7 +363,7 @@ function createTaskBar(bar, date) {
     return element;
 }
 
-function createDay(date, displayedYear, displayedMonthNumber) {
+function createDay(date, displayedYear, displayedMonthNumber, today) {
     const element = document.createElement("div");
 
     element.classList.add("day");
@@ -369,6 +378,13 @@ function createDay(date, displayedYear, displayedMonthNumber) {
 
     if (date.getDay() === 0) {
         element.classList.add("sunday");
+    }
+
+    if (date < today) {
+        element.classList.add("past");
+    } else if (sameDate(date, today)) {
+        element.classList.add("today");
+        element.setAttribute("aria-current", "date");
     }
 
     element.setAttribute(
@@ -386,6 +402,18 @@ function createDay(date, displayedYear, displayedMonthNumber) {
     number.textContent = date.getDate();
 
     element.appendChild(number);
+
+    if (date.getDay() === 1 && date >= today) {
+        const review = document.createElement("span");
+
+        review.classList.add("third-term-badge");
+        review.textContent = "III";
+        review.title = "Sprawdzanie rozwiązań z III terminu";
+        review.setAttribute("role", "img");
+        review.setAttribute("aria-label", review.title);
+
+        element.appendChild(review);
+    }
 
     /* Paski aktywnych terminów */
 
@@ -411,6 +439,7 @@ function createDay(date, displayedYear, displayedMonthNumber) {
 function renderCalendar() {
     const year = displayedMonth.getFullYear();
     const month = displayedMonth.getMonth();
+    const today = addDays(new Date(), 0);
 
     monthTitle.textContent =
         `${MONTH_NAMES[month]} ${year}`;
@@ -441,7 +470,7 @@ function renderCalendar() {
             const date = addDays(startDate, offset);
 
             week.appendChild(
-                createDay(date, year, month)
+                createDay(date, year, month, today)
             );
         }
 
@@ -482,8 +511,6 @@ function updateNavigation() {
         `${nextMonth.getFullYear()}`
     );
 
-    todayButton.textContent = "Wróć do października 2026";
-
     taskCount.textContent = `${SCHEDULE.length} zadań`;
 }
 
@@ -516,7 +543,7 @@ nextButton.addEventListener("click", () => {
 });
 
 todayButton.addEventListener("click", () => {
-    displayedMonth = new Date(2026, 9, 1);
+    displayedMonth = getCurrentMonth();
 
     renderCalendar();
 });

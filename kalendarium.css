@@ -368,6 +368,48 @@ a:focus-visible {
     color: var(--orange);
 }
 
+.day.past {
+    background: #22262d;
+}
+
+.day.past .day-number {
+    color: #a4a9b2;
+}
+
+.day.past .day-bars {
+    filter: grayscale(1);
+}
+
+.day.today {
+    box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.day.today .day-number {
+    background: var(--blue);
+    color: var(--deep);
+}
+
+.third-term-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: #302347;
+    color: #e9d5ff;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.day .third-term-badge {
+    position: absolute;
+    top: 8px;
+    right: 5px;
+}
+
 .day-events {
     display: flex;
     flex-direction: column;
@@ -743,6 +785,11 @@ footer {
         font-size: 11px;
     }
 
+    .day .third-term-badge {
+        top: 6px;
+        right: 3px;
+    }
+
     .day-event {
         padding: 3px;
         font-size: 8px;
@@ -846,6 +893,14 @@ footer {
         margin-bottom: 4px;
 
         font-size: 10px;
+    }
+
+    .day .third-term-badge {
+        top: 4px;
+        right: 2px;
+        width: 15px;
+        height: 15px;
+        font-size: 8px;
     }
 
     .day-events {
