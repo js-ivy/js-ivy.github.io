@@ -4133,10 +4133,233 @@
             </div>
         </details>
 
+        <details class="task-card" data-deadline="2026-12-27T23:59:59">
+            <summary class="task-summary">
+                <span class="task-number">10</span>
+                <span class="task-heading">
+                    <strong>Zadanie 10 - Katalog czytelni Fabryki Cudów</strong>
+                    <span class="task-description">
+                        JDBC · SQL · Baza danych
+                    </span>
+                    <span class="term-time">
+                        Termin I:
+                        <time datetime="2026-12-27T23:59:59">27.12.2026, 23:59</time>
+                        <span class="deadline-separator">·</span>
+                        <span class="task-countdown" aria-live="off">Obliczanie czasu...</span>
+                        <span class="deadline-separator">·</span>
+                        <span class="task-points">Maks. 2 pkt</span>
+                    </span>
+                </span>
+                <span class="task-arrow" aria-hidden="true">⌄</span>
+            </summary>
+
+            <div class="task-content">
+                <div class="info-box task-story">
+                    <p>
+                        Gdy terminale w hali przechodzą próbę łączności, obok
+                        wystawy powstaje czytelnia. Monterzy przynoszą poradniki,
+                        a archiwistka dokłada kroniki pierwszych ekspedycji.
+                        Część książek przyjeżdża w kilku egzemplarzach, więc
+                        obsługa chce sprawdzać ich stan i szybko odnajdywać
+                        tytuły, o które pytają zwiedzający.
+                    </p>
+                    <p>
+                        Przygotuj klasę <code>BookRepository</code>, która przez
+                        JDBC zapisze katalog czytelni w bazie danych. Każdy wpis
+                        zawiera identyfikator, tytuł, autora i liczbę egzemplarzy.
+                        Katalog ma zachować wpisy po ponownym uruchomieniu programu.
+                    </p>
+                </div>
+
+                <section class="task-section">
+                    <h3>Operacje katalogu</h3>
+                    <div class="info-box">
+                        <ul class="task-rules">
+                            <li><code>initialize(jdbcUrl)</code> wybiera bazę
+                                wskazaną przez adres JDBC i tworzy tabelę katalogu,
+                                jeśli jeszcze nie istnieje. Zachowuje dotychczasowe
+                                wpisy.</li>
+                            <li><code>add(title, author, copies)</code> dodaje nowy
+                                wpis i zwraca nadany mu identyfikator.</li>
+                            <li><code>findById(id)</code> zwraca wpis o podanym
+                                identyfikatorze albo <code>null</code>.</li>
+                            <li><code>findAll()</code> zwraca wszystkie wpisy w
+                                kolejności rosnących identyfikatorów.
+                                <code>findByAuthor(author, limit)</code> stosuje tę
+                                samą kolejność i zwraca najwyżej <code>limit</code>
+                                wpisów danego autora. Gdy nie ma wyników, obie
+                                metody zwracają pustą listę.</li>
+                            <li><code>findByTitle(title)</code> zwraca pasujący
+                                wpis o najmniejszym identyfikatorze albo
+                                <code>null</code>, gdy tytułu nie ma w katalogu.</li>
+                            <li><code>updateCopies(id, copies)</code> ustawia nową
+                                liczbę egzemplarzy wskazanej książki, a
+                                <code>delete(id)</code> usuwa wskazany wpis. Obie
+                                metody zwracają <code>true</code>, gdy wpis istnieje
+                                w chwili wykonania operacji, w przeciwnym razie
+                                <code>false</code>.</li>
+                        </ul>
+                        <p>Błędy bazy przekazuj wywołującemu jako <code>SQLException</code>.</p>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Przykład działania</h3>
+                    <div class="info-box">
+                        <h4>Przed otwarciem czytelni</h4>
+                        <p>
+                            Ada, archiwistka Fabryki Cudów, uruchamia
+                            <code>initialize(jdbcUrl)</code> z adresem pustej bazy.
+                            Metoda tworzy tabelę i pierwsze <code>findAll()</code>
+                            zwraca pustą listę. Z hali przyjeżdża wózek z książkami.
+                            Są wśród nich dwie kroniki o tym samym tytule. Jedną
+                            napisała Iga Nit, a drugą Marek Gwóźdź. Ada wpisuje
+                            każdą do katalogu osobno.
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="task-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Wywołanie</th>
+                                        <th scope="col">Przykładowy identyfikator nadany przez bazę</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>add("Kronika pierwszej ekspedycji", "Iga Nit", 2)</code></td>
+                                        <td><code>1</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>add("Poradnik monterki", "Iga Nit", 3)</code></td>
+                                        <td><code>2</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>add("Kronika pierwszej ekspedycji", "Marek Gwóźdź", 1)</code></td>
+                                        <td><code>3</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            Przed wpuszczeniem gości Ada uruchamia program ponownie.
+                            Wywołuje <code>initialize(jdbcUrl)</code> z tym samym
+                            adresem i sprawdza katalog. <code>findAll()</code> zwraca
+                            trzy rekordy <code>Book</code> w kolejności identyfikatorów
+                            <code>1</code>, <code>2</code>, <code>3</code>.
+                        </p>
+
+                        <h4>Pierwsi zwiedzający</h4>
+                        <p>
+                            Jeden ze zwiedzających trzyma kartę katalogową z numerem
+                            2. Druga osoba pyta o kronikę, a ktoś z kolejki chce
+                            zobaczyć tylko pierwszą pozycję z dorobku Igi Nit.
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="task-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Wywołanie</th>
+                                        <th scope="col">Wynik</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>findById(2)</code></td>
+                                        <td>„Poradnik monterki” Igi Nit, trzy egzemplarze.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>findByTitle("Kronika pierwszej ekspedycji")</code></td>
+                                        <td>Kronika Igi Nit o identyfikatorze <code>1</code>, bo ma
+                                            mniejszy identyfikator z dwóch pasujących wpisów.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>findByAuthor("Iga Nit", 1)</code></td>
+                                        <td>Lista z jednym rekordem <code>Book</code>, kroniką
+                                            o identyfikatorze <code>1</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>findByTitle("Atlas Fabryki Cudów")</code></td>
+                                        <td><code>null</code>. Atlas wciąż czeka na wydanie.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>findByAuthor("Marta Tryb", 2)</code></td>
+                                        <td>Pusta lista. W czytelni nie ma jeszcze książek tej autorki.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4>Dostawa w trakcie wystawy</h4>
+                        <p>
+                            Monter przynosi dwa dodatkowe egzemplarze kroniki Igi Nit
+                            ze wpisu <code>1</code>. Kronika Marka Gwoździa wraca do
+                            archiwum, więc Ada usuwa z katalogu czytelni wpis <code>3</code>.
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="task-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Wywołanie</th>
+                                        <th scope="col">Wynik</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>updateCopies(1, 4)</code></td>
+                                        <td><code>true</code>. Wpis <code>1</code> ma teraz cztery egzemplarze.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>delete(3)</code></td>
+                                        <td><code>true</code>. Katalog zawiera teraz tylko wpisy <code>1</code> i <code>2</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>findById(3)</code></td>
+                                        <td><code>null</code>. Wpis został usunięty.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>updateCopies(3, 2)</code> oraz ponowne <code>delete(3)</code></td>
+                                        <td>Oba wywołania zwracają <code>false</code>, bo wpisu już nie ma.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="task-section">
+                    <h3>Forma rozwiązania</h3>
+                    <div class="info-box">
+                        <ul class="task-rules">
+                            <li>Umieść wszystkie pliki rozwiązania w folderze
+                                <code>Zadanie10</code> i użyj <code>Java 17</code>.</li>
+                            <li>Przygotuj publiczną klasę <code>BookRepository</code>
+                                z publicznym konstruktorem bez argumentów,
+                                implementującą <code>BookRepositoryInterface</code>.</li>
+                            <li>Pobierz pliki
+                                <a href="java/BookRepositoryInterface.java" class="javadoc-link" download>BookRepositoryInterface.java</a>
+                                i <a href="java/Book.java" class="javadoc-link" download>Book.java</a>.</li>
+                            <li>Szczegółowy kontrakt znajduje się w
+                                <a href="docs/BookRepositoryInterface.html" class="javadoc-link" target="_blank" rel="noopener noreferrer">dokumentacji JavaDoc</a>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <details class="qa-section">
+                    <summary class="qa-summary">
+                        <span>Pytania i odpowiedzi (Q&amp;A)</span>
+                        <span class="qa-arrow" aria-hidden="true">⌄</span>
+                    </summary>
+                    <div class="qa-content">
+                        <p class="qa-empty">Na ten moment nie ma żadnych pytań ani odpowiedzi.</p>
+                    </div>
+                </details>
+            </div>
+        </details>
+
     </section>
 
     <footer>
-        Ostatnia aktualizacja: 07.12.2026.
+        Ostatnia aktualizacja: 13.12.2026.
         Strona wykonana przy wsparciu AI.
     </footer>
 
