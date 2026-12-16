@@ -4,13 +4,20 @@ import java.util.List;
 /** Operacje na katalogu książek w czytelni Fabryki Cudów. */
 public interface BookRepositoryInterface {
     /**
-     * Wybiera bazę katalogu pod podanym adresem JDBC i tworzy tabelę,
-     * jeśli jeszcze nie istnieje. Zachowuje wpisy z istniejącej tabeli.
+     * Wybiera bazę katalogu pod podanym adresem JDBC i tworzy w niej tabelę
+     * o nazwie {@code tableName}, jeśli jeszcze nie istnieje. Zachowuje
+     * dotychczasowe wpisy.
+     * Po inicjalizacji wszystkie pozostałe metody katalogu korzystają z tej
+     * tabeli w wybranej bazie.
+     * <br>
+     * Nazwy kolumn muszą być dokładnie takie jak nazwy pól rekordu
+     * {@link Book}: {@code id}, {@code title}, {@code author} i {@code copies}.
      *
      * @param jdbcUrl adres JDBC bazy katalogu
+     * @param tableName nazwa tabeli katalogu
      * @throws SQLException jeśli nie uda się przygotować bazy
      */
-    void initialize(String jdbcUrl) throws SQLException;
+    void initialize(String jdbcUrl, String tableName) throws SQLException;
 
     /**
      * Dodaje wpis do katalogu czytelni.

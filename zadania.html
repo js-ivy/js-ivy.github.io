@@ -4175,10 +4175,18 @@
                     <h3>Operacje katalogu</h3>
                     <div class="info-box">
                         <ul class="task-rules">
-                            <li><code>initialize(jdbcUrl)</code> wybiera bazę
-                                wskazaną przez adres JDBC i tworzy tabelę katalogu,
-                                jeśli jeszcze nie istnieje. Zachowuje dotychczasowe
-                                wpisy.</li>
+                            <li><code>initialize(jdbcUrl, tableName)</code> wybiera bazę
+                                wskazaną przez adres JDBC i tworzy w niej tabelę
+                                o nazwie przekazanej jako <code>tableName</code>
+                                (typ <code>String</code>), jeśli jeszcze nie istnieje.
+                                Zachowuje dotychczasowe wpisy. Po inicjalizacji
+                                wszystkie pozostałe metody katalogu korzystają
+                                z tej tabeli w wybranej bazie.</li>
+                            <li>Nazwy kolumn wskazanej tabeli muszą być
+                                dokładnie takie jak nazwy pól rekordu
+                                <code>Book</code>: <code>id</code>,
+                                <code>title</code>, <code>author</code>
+                                i <code>copies</code>.</li>
                             <li><code>add(title, author, copies)</code> dodaje nowy
                                 wpis i zwraca nadany mu identyfikator.</li>
                             <li><code>findById(id)</code> zwraca wpis o podanym
@@ -4209,7 +4217,7 @@
                         <h4>Przed otwarciem czytelni</h4>
                         <p>
                             Ada, archiwistka Fabryki Cudów, uruchamia
-                            <code>initialize(jdbcUrl)</code> z adresem pustej bazy.
+                            <code>initialize(jdbcUrl, "books")</code> z adresem pustej bazy.
                             Metoda tworzy tabelę i pierwsze <code>findAll()</code>
                             zwraca pustą listę. Z hali przyjeżdża wózek z książkami.
                             Są wśród nich dwie kroniki o tym samym tytule. Jedną
@@ -4242,8 +4250,9 @@
                         </div>
                         <p>
                             Przed wpuszczeniem gości Ada uruchamia program ponownie.
-                            Wywołuje <code>initialize(jdbcUrl)</code> z tym samym
-                            adresem i sprawdza katalog. <code>findAll()</code> zwraca
+                            Wywołuje <code>initialize(jdbcUrl, "books")</code> z tym samym
+                            adresem i nazwą tabeli, a potem sprawdza katalog.
+                            <code>findAll()</code> zwraca
                             trzy rekordy <code>Book</code> w kolejności identyfikatorów
                             <code>1</code>, <code>2</code>, <code>3</code>.
                         </p>
